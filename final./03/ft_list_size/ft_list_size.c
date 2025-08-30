@@ -39,4 +39,4 @@ int	ft_list_size(t_list *begin_list)
 	}
 	return (i);
 }
-//grademe tested
+//grademe success

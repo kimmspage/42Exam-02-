@@ -8,4 +8,4 @@ typedef struct s_list
 
 int					ft_list_size(t_list *begin_list);
 
-//grademe tested
+//grademe success

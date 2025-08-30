@@ -32,36 +32,30 @@ $
 
 int	main(int argc, char *argv[])
 {
-	char			*s1;
-	char			*s2;
-	int				i;
-	int				j;
-	int				written[256] = {0};
-	unsigned char	c;
+	int	i;
+	int	j;
+	int	written[256] = {0};
 
-	i = 0;
-	if (argc != 3)
+	if (argc == 3)
 	{
-		write(1, "\n", 1);
-		return (1);
-	}
-	s1 = argv[1];
-	s2 = argv[2];
-	while (s1[i])
-	{
-		j = 0;
-		c = (unsigned char)s1[i];
-		while (s2[j] && s2[j] != s1[i])
-			j++;
-		if (s2[j] == s1[i] && !written[c])
+		i = 0;
+		while (argv[1][i])
 		{
-			write(1, &s1[i], 1);
-			written[c] = 1;
+			if (!written[(unsigned char)argv[1][i]])
+			{
+				j = 0;
+				while (argv[2][j] && argv[2][j] != argv[1][i])
+					j++;
+				if (argv[2][j])
+				{
+					write(1, &argv[1][i], 1);
+					written[(unsigned char)argv[1][i]] = 1;
+				}
+			}
+			i++;
 		}
-		i++;
 	}
 	write(1, "\n", 1);
 	return (0);
 }
-
-//grademe
+//grademe success 

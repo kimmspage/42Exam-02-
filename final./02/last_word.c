@@ -33,24 +33,23 @@ $>
 
 #include <unistd.h>
 
-int	main(int ac, char **a)
+int	main(int ac, char **av)
 {
 	int	i;
+	int	j;
 
 	if (ac == 2)
 	{
 		i = 0;
-		while (a[1][i])
+		while (av[1][i])
 			i++;
-		i--;
-		while (a[1][i] > 32)
-			i--;
-		i++;
-		while (a[1][i])
-		{
-			write(1, &a[1][i], 1);
-			i++;
-		}
+		while (--i >= 0 && (av[1][i] == ' ' || av[1][i] == '\t'));
+		j = i;
+		while (j >= 0 && av[1][j] != ' ' && av[1][j] != '\t')
+			j--;
+		while (++j <= i)
+			write(1, &av[1][j], 1);
 	}
 	write(1, "\n", 1);
 }
+//grademe success

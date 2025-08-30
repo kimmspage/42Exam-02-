@@ -1,4 +1,3 @@
-
 // kimmspage | This file is part of the 42 Exam (02) project.
 
 /*

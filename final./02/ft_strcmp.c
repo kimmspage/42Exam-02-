@@ -1,31 +1,27 @@
-
 // kimmspage | This file is part of the 42 Exam (02) project.
 
 /*
-Assignment name  : ft_strcpy
-Expected files   : ft_strcpy.c
+Assignment name  : ft_strcmp
+Expected files   : ft_strcmp.c
 Allowed functions:
 --------------------------------------------------------------------------------
 
-Reproduce the behavior of the function strcpy (man strcpy).
+Reproduce the behavior of the function strcmp (man strcmp).
 
 Your function must be declared as follows:
 
-char    *ft_strcpy(char *s1, char *s2);
+int	ft_strcmp(char *s1, char *s2);
 
 --------------------------------------------------------------------------------
 */
 
-char    *ft_strcpy(char *s1, char *s2)
+int	ft_strcmp(char *s1, char *s2)
 {
-	int i = 0;
+	int	i;
 
-	while (s2[i])
-	{
-		s1[i] = s2[i];
+	i = 0;
+	while ((s1[i] || s2[i]) && s1[i] == s2[i])
 		i++;
-	}
-	s1[i] = '\0';
-	return (s1);
+	return (s1[i] - s2[i]);
 }
-//grademe sucess
+//grademe success
